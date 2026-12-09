@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lauren Russell Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an economics student focused on transfer pricing. It features a transfer pricing documentation case study with a benchmarking range chart showing four intercompany transactions against arm's length ranges, plus two econometrics research projects, skills and contact details. Clean white layout with navy accents and a light grey exhibit panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, formal and quiet: a candidate's portfolio read by tax hiring managers
+   IDEA a transfer pricing benchmarking exhibit, set like a clean firm report
+   PICTURE the four GlobalTech transactions as range bars (IQR, median, tested result) in the first screen
+   COLOUR white ground, near-black ink, one sober navy, muted red and green for out of range and within
+   TYPE Inter throughout, weights for hierarchy
+   LAYOUT title across the top, exhibit full width beneath; on phone title, exhibit, links */
+:root{color-scheme:light;--bg:#ffffff;--ink:#14181f;--mute:#555e6e;--band:#1f3a68;--panel:#ffffff;--zone:#f5f7fa;--line:#dde2ea;--acc:#1f3a68;--rng:#c9d5ea;--bad:#a8322d;--ok:#2f6b4a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:650;font-family:"Inter",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.2vw,56px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:#fffffff2;color:var(--ink);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav .me{font-weight:700;color:var(--band);font-size:18px;margin-right:auto;text-decoration:none}
+nav a.l{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}
+nav a.l:hover,nav a.l:focus-visible{color:var(--band);text-decoration:underline}
+.hero{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding-top:clamp(28px,4vw,52px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:28px}
+.hero .lede{font-size:18px;color:var(--mute);margin:14px 0 0}
+.hero .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-left:1px solid var(--line);padding-left:24px}
+.hero .facts b{display:block;color:var(--band);font-weight:650;font-size:clamp(26px,3vw,34px);line-height:1.1}
+.hero .facts span{font-size:13.5px;color:var(--mute)}
+.ex{background:var(--zone);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,2.4vw,30px)}
+.exhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-bottom:16px}
+.exhead h2{font-size:clamp(20px,2.2vw,26px);margin:0}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mute)}
+.key i{display:inline-block;vertical-align:middle;margin-right:6px}
+.k1{width:22px;height:10px;background:var(--rng);border-radius:2px}
+.k2{width:2px;height:14px;background:var(--ink)}
+.k3{width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,10em);gap:6px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.row .nm b{display:block;font-size:17px}
+.row .nm span{font-size:13.5px;color:var(--mute)}
+.track{position:relative;height:46px}
+.axisline{position:absolute;left:0;right:0;top:22px;height:2px;background:var(--line)}
+.iqr{position:absolute;top:15px;height:16px;background:var(--rng);border-radius:3px}
+.med{position:absolute;top:9px;width:2px;height:28px;background:var(--ink)}
+.dot{position:absolute;top:14px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--acc);border:3px solid var(--zone);box-shadow:0 0 0 1px var(--acc);animation:drop .7s ease-out both}
+.lab{position:absolute;top:-4px;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;transform:translateX(-50%)}
+.rl{position:absolute;bottom:-4px;font-size:13px;color:var(--mute);white-space:nowrap}
+.out{font-size:14.5px;line-height:1.35}
+.out b{display:block;color:var(--bad);font-size:15px}
+.out.okk b{color:var(--ok)}
+.ticks{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,10em);gap:20px;border-top:1px solid var(--line);padding-top:6px;font-size:13px;color:var(--mute)}
+.tk{position:relative;height:18px}
+.tk span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.src{font-size:13.5px;color:var(--mute);margin:12px 0 0;max-width:none}
+@keyframes drop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px 56px}
+.sec .side p{color:var(--mute)}
+.zone{background:var(--zone)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin:18px 0 8px}
+.stat{background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.stat b{display:block;color:var(--band);font-weight:650;font-size:26px;line-height:1.15;white-space:nowrap}
+.stat span{font-size:13.5px;color:var(--mute)}
+.route{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.route li{position:relative;padding:44px 14px 0 0;font-size:14.5px;line-height:1.4}
+.route li::before{content:"";position:absolute;top:14px;left:0;right:0;height:2px;background:var(--band)}
+.route li:last-child::before{right:auto;width:28px}
+.route li::after{content:"";position:absolute;top:5px;left:0;width:20px;height:20px;border-radius:50%;background:var(--panel);border:3px solid var(--band)}
+.route b{display:block;font-size:16px;margin-bottom:4px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.card p{font-size:15.5px;margin:0}
+.card code{font-size:14px}
+.recs{margin:6px 0 0;padding-left:20px}
+.recs li{margin-bottom:10px;max-width:72ch}
+.role{border-left:3px solid var(--band);padding:14px 20px;margin-top:22px;background:var(--zone)}
+.role p{margin:0}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column}
+.proj .meta{font-size:14px;color:var(--mute);margin:0 0 12px}
+.proj .stats{margin-top:auto}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tags li{font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--zone)}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.skills ul{margin:0;padding-left:18px;font-size:15.5px}
+.skills li{margin-bottom:5px}
+.contact{background:var(--zone);color:var(--ink);border-top:1px solid var(--line)}
+.contact .sec .side p{color:var(--mute)}
+.cl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;margin:0;font-size:17px}
+.cl dt{color:var(--mute)}
+.cl dd{margin:0}
+.cl a{color:var(--band)}
+footer{background:var(--zone);color:var(--mute);font-size:13.5px;border-top:1px solid var(--line)}
+@media(max-width:980px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.route li::before{right:0;width:auto}}
+@media(max-width:860px){.hero .top,.sec,.work{grid-template-columns:minmax(0,1fr)}.hero .facts{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.row,.ticks{grid-template-columns:minmax(0,1fr)}.ticks>div:first-child,.ticks>div:last-child{display:none}.row{padding:14px 0 16px}.row .out{display:flex;gap:8px;flex-wrap:wrap}.row .out b{display:inline}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}nav .me{width:100%}body{font-size:16px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="me" href="#top">Lauren Russell</a><a class="l" href="#case">Case study</a><a class="l" href="#work">Research</a><a class="l" href="#about">Experience</a><a class="l" href="#skills">Skills</a><a class="l" href="#contact">Contact</a></div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Lauren Russell</h1>
+      <p class="lede">M.S. Economics candidate at Texas A&amp;M University (GPA 3.8, May 2027), completing the Graduate Certificate in International Transfer Pricing. I wrote the search methodology, two of the four benchmarking analyses, the documentation and the conclusions of a 136-page §482 team report, and I back it with applied econometrics in R. Seeking an entry-level role in transfer pricing, valuation or economic consulting.</p>
+    </div>
+    <div class="facts">
+      <div><b>136 pp</b><span>transfer pricing report, four intercompany transactions</span></div>
+      <div><b>3.3M</b><span>survey records I cleaned and merged in R for my capstone</span></div>
+      <div><b>250</b><span>US counties analysed for real wage trends</span></div>
+    </div>
+  </div>
+  <figure class="ex" style="margin:0">
+    <div class="exhead">
+      <h2>Two of four GlobalTech transactions fell outside the arm's length range</h2>
+      <div class="key"><span><i class="k1"></i>Interquartile range of comparables</span><span><i class="k2"></i>Median</span><span><i class="k3"></i>GlobalTech result</span></div>
+    </div>
+    <div id="rows"></div>
+    <div class="ticks"><div></div><div class="tk" id="ticks"></div><div></div></div>
+    <figcaption class="src">Three-year weighted results, FY 2022 to 2024, except royalty (FY 2024 CPM-implied range). Benchmarks from Moody's Orbis. Source: ECON 663 Team 3 report on a fictional company, GlobalTech Industries.</figcaption>
+  </figure>
+</div></header>
+
+<section class="band" id="case"><div class="wrap">
+  <div class="sec">
+    <div class="side">
+      <h2>Case study: transfer pricing documentation for GlobalTech Industries</h2>
+      <p>ECON 663, Texas A&amp;M, fall 2026. A team report written as the US parent's §482 documentation, built to meet the Treas. Reg. §1.6662-6 standard for penalty protection.</p>
+    </div>
+    <div>
+      <p>GlobalTech is a Palo Alto sensor and IoT group with <b>$290.5M</b> in sales, <b>660</b> employees and three wholly owned subsidiaries: a contract manufacturer in Singapore and distributors in Canada and Germany. The parent owns the IP and does all the R&amp;D, yet it reported a <b>$14.6M operating loss</b> in FY 2024 while the subsidiaries earned <b>$19.4M</b>. That gap was the starting point.</p>
+      <p>We treated management's pricing methods as assertions to test, not conclusions to document.</p>
+      <div class="stats">
+        <div class="stat"><b>4</b><span>controlled transactions tested</span></div>
+        <div class="stat"><b>+$4.83M</b><span>adjustment to GTI-Canada income</span></div>
+        <div class="stat"><b>−$0.25M</b><span>adjustment to services fees</span></div>
+        <div class="stat"><b>12% → 8.3%</b><span>recommended services markup</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:34px">How the analysis ran</h3>
+  <ol class="route">
+    <li><b>Functional analysis</b>Functions, risks and assets for each entity, from interviews and the data package. GTI-US is the entrepreneur; Singapore and Canada are routine.</li>
+    <li><b>Best method</b>CPM for distribution and manufacturing, CUT with a CPM cross-check for the royalty, cost of services plus for engineering services.</li>
+    <li><b>Benchmarking</b>Separate Orbis searches for distributors, contract manufacturers and engineering firms; interquartile ranges per §1.482-1(e)(2)(iii)(C).</li>
+    <li><b>Adjustments and sensitivity</b>Results outside the range moved to the annual median; each set re-tested with outlier comparables removed.</li>
+    <li><b>Documentation</b>§6662(e) penalty-protection package, principal documents index and recordkeeping plan.</li>
+  </ol>
+
+  <div class="cols">
+    <div class="card"><h3>The services cost method was not available</h3><p>Management wanted to charge engineering support to Germany at cost. Engineering is an excluded activity under <code>§1.482-9(b)(4)</code>, and the services are central to Germany's business, so a markup is required.</p></div>
+    <div class="card"><h3>Manufacturing and royalty are linked</h3><p>The 5.5% royalty sits inside Singapore's cost base, so we tested those two transactions together under <code>§1.482-1(f)(2)(i)</code> and derived an implied royalty range from the manufacturing comparables.</p></div>
+    <div class="card"><h3>Honest about reliability</h3><p>The Canada and services findings held under every comparable set. The manufacturing result moved when one comparable was dropped, so we framed it as "no adjustment under the primary benchmark", not proof.</p></div>
+  </div>
+
+  <h3 style="margin-top:34px">What we recommended</h3>
+  <ul class="recs">
+    <li><b>Bring GTI-Canada into range</b> with a year-end true-up booked before filing. Spreading the FY 2024 adjustment across its purchases cuts the average US price from $400 to about $390 a unit.</li>
+    <li><b>Reset the services markup</b> from a fixed 12% to about 8.3%, near the FY 2024 median, taking the annual fee from $2.80M to $2.71M.</li>
+    <li><b>Strengthen royalty support</b> with an independent CUT benchmark before the license renews at the end of 2027.</li>
+  </ul>
+
+  <div class="role"><p><b>My role.</b> I wrote these parts of the report: <b>Sections 5.1 to 5.3</b> of the benchmarking analysis (the Orbis search methodology and comparable screening, and the interquartile range analysis for the Canada distribution and Singapore contract manufacturing transactions); <b>Section 7</b>, documentation and compliance (penalty protection under §1.6662-6, the principal documents index and the recordkeeping system); and <b>Section 8</b>, the conclusions, method reliability assessment and compliance recommendations. The first two rows of the chart at the top and the recommendations above come from my sections.</p></div>
+</div></section>
+
+<section class="band zone" id="work"><div class="wrap">
+  <h2>Supporting research</h2>
+  <p style="color:var(--mute);margin-bottom:22px">Two econometrics projects that show the data and modelling side of transfer pricing work: building panels, testing assumptions and explaining results to non-specialists.</p>
+  <div class="work">
+    <article class="proj">
+      <h3>AI and early-career employment, 2019 to 2026</h3>
+      <p class="meta">ECON 685 M.S. capstone, Texas A&amp;M, Dr. Li Gan, fall 2026. Team of three; I led all data engineering, modelling and analysis.</p>
+      <p>Did workers aged 20 to 26 in AI-exposed jobs lose ground after ChatGPT's release? We built a triple-difference model and event study on Current Population Survey microdata, scored occupations with the Felten AI exposure index, and checked the result with pre-trend, placebo-age and blue-collar tests.</p>
+      <p>I built the R pipeline that cleaned and merged 3.3 million monthly CPS records with the exposure index, mapping codes through a Census crosswalk to match 515 of 538 occupations (98.3% of workers), and wrote the data, methodology, results and conclusions sections.</p>
+      <p>The answer: no measurable employment effect, but signs that AI is changing <i>where</i> young people work rather than <i>whether</i> they work.</p>
+      <div class="stats">
+        <div class="stat"><b>0.00 pp</b><span>effect on employment (p = 0.985)</span></div>
+        <div class="stat"><b>+0.12 pp</b><span>first-job seekers' share of labour force</span></div>
+        <div class="stat"><b>−2.2 pp</b><span>young workers' share of white-collar jobs</span></div>
+      </div>
+      <ul class="tags"><li>R</li><li>Triple difference</li><li>Event study</li><li>Placebo tests</li><li>IPUMS CPS</li></ul>
+    </article>
+    <article class="proj">
+      <h3>Real wage trends in 250 large US counties</h3>
+      <p class="meta">ECMT 673 econometrics term project, fall 2026. Team of five.</p>
+      <p>Have workers in large counties gained purchasing power since 2009? We combined BLS QCEW wages, BEA county GDP and the PCE price index, then used OLS to relate real wages to productivity, jobs and growth. The report opens with an executive summary written for policy makers.</p>
+      <p>Average real weekly pay rose from $1,215 to $1,415 in 2024 dollars, but only part of productivity growth reached workers.</p>
+      <div class="stats">
+        <div class="stat"><b>+16.4%</b><span>real weekly wage, 2009 to 2024</span></div>
+        <div class="stat"><b>79%</b><span>of county pay gaps explained by output per worker</span></div>
+        <div class="stat"><b>0.37</b><span>wage pass-through per point of productivity growth</span></div>
+      </div>
+      <ul class="tags"><li>OLS</li><li>Panel data</li><li>QCEW, BEA, PCE</li><li>Excel</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap">
+  <h2>Education and experience</h2>
+  <div class="cols" style="margin-top:8px">
+    <div class="card"><h3>Texas A&amp;M University</h3><p>M.S. Economics, 3+2 dual enrollment, GPA 3.8, expected May 2027. Graduate Certificate in International Transfer Pricing, in progress.</p><p style="margin-top:8px">B.S. Economics, GPA 3.7, Dean's List, May 2026.</p></div>
+    <div class="card"><h3>Aspire Wealth Advisors</h3><p>Financial Planning Analyst Intern, January to May 2027: client plans, scenario modelling, cash flow and Monte Carlo analysis.</p><p style="margin-top:8px">Summer 2026, with Northwestern Mutual: financial models for client plans covering retirement, tax minimisation and risk.</p></div>
+    <div class="card"><h3>Beyond the classroom</h3><p>Texas A&amp;M Economic Society research projects in international affairs. Financed my education by working two jobs through concurrent undergraduate and graduate programs, and ran my own swim school.</p></div>
+  </div>
+</div></section>
+
+<section class="band zone" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="card"><h3>Transfer pricing</h3><ul><li>IRC §482 and Treas. Reg. §1.482</li><li>Functional and risk analysis</li><li>Best method selection: CPM, CUT, cost of services plus</li><li>§6662 documentation</li><li>Intercompany agreements review</li></ul></div>
+    <div class="card"><h3>Benchmarking</h3><ul><li>Moody's Orbis comparable searches</li><li>Screening and rejection logs</li><li>Interquartile ranges and PLIs</li><li>Implied royalty ranges</li><li>Sensitivity testing</li></ul></div>
+    <div class="card"><h3>Econometrics</h3><ul><li>Difference in differences and event studies</li><li>OLS and panel regression</li><li>Placebo and robustness checks</li><li>Large microdata (CPS, QCEW)</li></ul></div>
+    <div class="card"><h3>Tools and writing</h3><ul><li>R, Python and SAS</li><li>Advanced Excel: financial models, data analysis</li><li>PowerPoint and Word</li><li>Executive summaries for non-specialists</li><li>Long-form technical reports</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap sec">
+  <div class="side"><h2>Let's talk</h2><p>I'm looking for entry-level roles in transfer pricing, valuation and economic consulting. Full reports are available on request.</p></div>
+  <dl class="cl">
+    <dt>Email</dt><dd><a href="mailto:Lauren.n.russell06@gmail.com">Lauren.n.russell06@gmail.com</a></dd>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/laurenrussell13">linkedin.com/in/laurenrussell13</a></dd>
+    <dt>Location</dt><dd>Dallas, TX</dd>
+    <dt>Resume</dt><dd>Available on request</dd>
+  </dl>
+</div></section>
+<footer class="band" style="padding-block:18px"><div class="wrap">Lauren Russell · Texas A&amp;M University. GlobalTech Industries is a fictional company from a course case.</div></footer>
+
+<script>
+{
+const MAX=16;
+const data=[
+ {n:"Distribution",s:"GTI-US to GTI-Canada · operating margin",lo:4.63,hi:10.45,med:5.98,v:4.17,ok:false,o:"Below range",d:"+$4.83M to Canada income"},
+ {n:"Contract manufacturing",s:"GTI-Singapore · full cost markup",lo:2.28,hi:14.44,med:5.10,v:9.29,ok:true,o:"Within range",d:"No adjustment"},
+ {n:"Royalty",s:"GTI-Singapore to GTI-US · rate on net sales",lo:2.98,hi:12.73,med:9.22,v:5.5,ok:true,o:"Within range",d:"No adjustment, needs a CUT"},
+ {n:"Engineering services",s:"GTI-US to GTI-Germany · markup on costs",lo:7.25,hi:10.34,med:8.06,v:12.0,ok:false,o:"Above range",d:"−$0.25M in fees"}
+];
+const p=x=>(x/MAX*100).toFixed(2)+"%";
+const f=x=>x.toFixed(2).replace(/\.?0+$/,"")+"%";
+document.getElementById("rows").innerHTML=data.map((r,i)=>`<div class="row">
+ <div class="nm"><b>${r.n}</b><span>${r.s}</span></div>
+ <div class="track" role="img" aria-label="${r.n}: result ${f(r.v)}, range ${f(r.lo)} to ${f(r.hi)}, median ${f(r.med)}">
+  <div class="axisline"></div>
+  <div class="iqr" style="left:${p(r.lo)};width:${p(r.hi-r.lo)}"></div>
+  <div class="med" style="left:${p(r.med)}"></div>
+  <span class="rl" style="left:${p(r.lo)}">${f(r.lo)} to ${f(r.hi)}</span>
+  <div class="dot" style="left:${p(r.v)};animation-delay:${.15*i}s"></div>
+  <span class="lab" style="left:${p(r.v)}">${f(r.v)}</span>
+ </div>
+ <div class="out ${r.ok?"okk":""}"><b>${r.o}</b>${r.d}</div>
+</div>`).join("");
+document.getElementById("ticks").innerHTML=[0,4,8,12,16].map(t=>`<span style="left:${p(t)}">${t}%</span>`).join("");
+}
+</script>
+</body>
+</html>
